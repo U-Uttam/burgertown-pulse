@@ -2,10 +2,10 @@
 
 A high-performance, full-stack **Restaurant Operations & Revenue Intelligence** dashboard built on **300,000 POS line-item records** (`110,478` unique orders, **₹6.95 Cr** total revenue) across 6 Bengaluru outlets.
 
-- **Live Deployed URL**: *(Add your Railway/Render URL after deployment)*
-- **Demo Credentials**:
-  - **1-Click Demo**: Click **"1-Click Reviewer Access (Demo)"** on the sign-in screen
-  - **Email / Password**: `admin@burgertown.in` / `burrito2026`
+- **Live URL** — [https://u-uttam.github.io/burgertown-pulse/](https://u-uttam.github.io/burgertown-pulse/)
+- **GitHub Repo** — [U-Uttam/burgertown-pulse](https://github.com/U-Uttam/burgertown-pulse)
+
+The public GitHub Pages demo opens directly without sign-in. Try the **30D** filter, then open **Operations & Heatmap** or **Order Explorer**. The first interactive query downloads about 17 MB of compressed data.
 
 ---
 
@@ -21,7 +21,7 @@ A high-performance, full-stack **Restaurant Operations & Revenue Intelligence** 
   5. **Menu Category Mix, Top 12 SKUs & Market Basket Analysis** (frequently bought-together item pairs via `BillNo` co-occurrence)
 - **Automated Operational Insights**: Dynamically computes top-outlet concentration, weekend vs. weekday demand lift, category anchors, and channel splits for any active filter slice.
 - **Bill-Level Order Explorer & CSV Export**: Searchable, paginated explorer across all `110,478` bills with expandable line-item drill-downs and one-click CSV export (`/api/export`).
-- **Authentication & Performance Telemetry**: HMAC-SHA256 HTTP-only cookie sessions + live query execution latency badge (`ms` + `LRU Cache` vs. `SQLite`) in the header.
+- **Authentication & Performance Telemetry (server version)**: HMAC-SHA256 HTTP-only cookie sessions + live query execution latency badge (`ms` + `LRU Cache` vs. `SQLite`) in the header.
 
 ---
 
@@ -43,6 +43,8 @@ A high-performance, full-stack **Restaurant Operations & Revenue Intelligence** 
 ---
 
 ## Local Setup & Run Instructions
+
+The `main` branch contains the full Next.js application. Use one-click reviewer access on the local sign-in screen.
 
 ### Prerequisites
 - **Node.js 24+** (uses built-in `node:sqlite`)
@@ -70,7 +72,11 @@ npm run build
 
 ---
 
-## Deployment (Docker / Railway / Render)
+## Deployment
+
+GitHub Pages serves the static dashboard from the `gh-pages` branch. The overview uses precomputed results. A web worker runs SQLite queries in the browser using SQL.js for interactive filters, order details and CSV exports. The demo works independently of the Next.js server.
+
+### Optional Docker server
 The included `Dockerfile` uses a 3-stage build:
 1. **`etl` stage**: Runs `scripts/etl.py` against `data.xlsx` to build `data/burgertown.db`.
 2. **`builder` stage**: Builds the Next.js standalone bundle.
